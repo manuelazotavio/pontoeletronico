@@ -1,30 +1,47 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistemadeponto;
 
-/**
- *
- * @author CG3038947
- */
-public class Administrador extends Pessoa {
-    
-    private boolean admin;
+import sistemadeponto.interfaces.Autenticavel;
 
-    public Administrador(boolean admin, String nome, Integer cpf, String email, Integer telefone) {
+public class Administrador extends Pessoa implements Autenticavel {
+
+    private static final long serialVersionUID = 4L;
+
+    private String login;
+    private String senha;
+    private boolean autenticado;
+
+    public Administrador(String nome, String cpf, String email, String telefone,
+            String login, String senha) {
         super(nome, cpf, email, telefone);
-        this.admin = admin;
+        this.login = login;
+        this.senha = senha;
+        this.autenticado = false;
     }
 
-    public boolean isAdmin() {
-        return admin;
+    @Override
+    public boolean autenticar(String login, String senha) {
+        if (this.login.equals(login) && this.senha.equals(senha)) {
+            this.autenticado = true;
+            return true;
+        }
+        return false;
     }
 
-    public void setAdmin(boolean admin) {
-        this.admin = admin;
+    @Override
+    public String getLogin() { return login; }
+
+    @Override
+    public boolean estaAutenticado() { return autenticado; }
+
+    public void logout() { this.autenticado = false; }
+
+    @Override
+    public String exibirDados() {
+        return "Administrador: " + getNome();
     }
-    
-    
-    
+
+    @Override
+    public String toString() {
+        return getNome() + " [ADMIN]";
+    }
 }

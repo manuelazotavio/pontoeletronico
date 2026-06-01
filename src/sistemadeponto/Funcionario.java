@@ -1,65 +1,43 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistemadeponto;
 
 import sistemadeponto.interfaces.Autenticavel;
 
-/**
- *
- * @author CG3038947
- */
 public class Funcionario extends Pessoa implements Autenticavel {
 
+    private static final long serialVersionUID = 2L;
+
     private String matricula;
-    private Integer salario;
+    private double salario;
+    private String cargo;
     private String login;
     private String senha;
     private boolean autenticado;
 
-    public Funcionario(String matricula, Integer salario, String login, String senha, boolean autenticado, String nome, Integer cpf, String email, Integer telefone) {
+    public Funcionario(String matricula, double salario, String cargo,
+            String login, String senha,
+            String nome, String cpf, String email, String telefone) {
         super(nome, cpf, email, telefone);
         this.matricula = matricula;
         this.salario = salario;
+        this.cargo = cargo;
         this.login = login;
         this.senha = senha;
-        this.autenticado = autenticado;
+        this.autenticado = false;
     }
 
-    public String getMatricula() {
-        return matricula;
-    }
+    public String getMatricula() { return matricula; }
+    public void setMatricula(String matricula) { this.matricula = matricula; }
 
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
-    }
+    public double getSalario() { return salario; }
+    public void setSalario(double salario) { this.salario = salario; }
 
-    public Integer getSalario() {
-        return salario;
-    }
+    public String getCargo() { return cargo; }
+    public void setCargo(String cargo) { this.cargo = cargo; }
 
-    public void setSalario(Integer salario) {
-        this.salario = salario;
-    }
+    public void setSenha(String senha) { this.senha = senha; }
 
-    public String getSenha() {
-        return senha;
-    }
+    public void setLogin(String login) { this.login = login; }
 
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-    public boolean isAutenticado() {
-        return autenticado;
-    }
-
-    public void setAutenticado(boolean autenticado) {
-        this.autenticado = autenticado;
-    }
-
-     
     @Override
     public boolean autenticar(String login, String senha) {
         if (this.login.equals(login) && this.senha.equals(senha)) {
@@ -68,25 +46,22 @@ public class Funcionario extends Pessoa implements Autenticavel {
         }
         return false;
     }
-    
+
     @Override
-    public String getLogin() {
-        return this.login;
-    }
-    
+    public String getLogin() { return this.login; }
+
     @Override
-    public boolean estaAutenticado() {
-        return this.autenticado;
-    }
-    
-    public void logout() {
-        this.autenticado = false;
-    }
-    
+    public boolean estaAutenticado() { return this.autenticado; }
+
+    public void logout() { this.autenticado = false; }
+
     @Override
-    public void exibirDados() {
-        System.out.println("Matrícula: " + matricula);
-        System.out.println("Nome: " + getNome());
+    public String exibirDados() {
+        return "Matrícula: " + matricula + " | Nome: " + getNome() + " | Cargo: " + cargo;
     }
-    
+
+    @Override
+    public String toString() {
+        return getNome() + " [" + matricula + "]";
+    }
 }

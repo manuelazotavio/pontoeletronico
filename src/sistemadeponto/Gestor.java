@@ -1,70 +1,82 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistemadeponto;
 
 import java.util.ArrayList;
+import sistemadeponto.exceptions.AdicionarFuncionarioEquipeException;
 
-/**
- *
- * @author CG3038947
- */
 public class Gestor extends Funcionario {
-    
-    private ArrayList<Funcionario> equipe;
+
+    private static final long serialVersionUID = 3L;
+
     private String departamento;
+    private ArrayList<Funcionario> equipe;
     private int tentativasLogin;
     private static final int MAX_TENTATIVAS = 3;
     private boolean bloqueado;
 
-    public Gestor(ArrayList<Funcionario> equipe, String departamento, int tentativasLogin, boolean bloqueado, String matricula, Integer salario, String login, String senha, boolean autenticado, String nome, Integer cpf, String email, Integer telefone) {
-        super(matricula, salario, login, senha, autenticado, nome, cpf, email, telefone);
-        this.equipe = equipe;
+    public Gestor(String matricula, double salario, String departamento,
+            String login, String senha,
+            String nome, String cpf, String email, String telefone) {
+        super(matricula, salario, "Gestor", login, senha, nome, cpf, email, telefone);
         this.departamento = departamento;
-        this.tentativasLogin = tentativasLogin;
-        this.bloqueado = bloqueado;
+        this.equipe = new ArrayList<>();
+        this.tentativasLogin = 0;
+        this.bloqueado = false;
     }
 
-    public String getDepartamento() {
-        return departamento;
+    public void adicionarFuncionario(Funcionario f) throws AdicionarFuncionarioEquipeException {
+        if (f == null) {
+            throw new AdicionarFuncionarioEquipeException("Funcionário não pode ser nulo.");
+        }
+        for (Funcionario membro : equipe) {
+            if (membro.getMatricula().equals(f.getMatricula())) {
+                throw new AdicionarFuncionarioEquipeException("Funcionário já está na equipe.");
+            }
+        }
+        equipe.add(f);
     }
 
-    public void setDepartamento(String departamento) {
-        this.departamento = departamento;
+    public void removerFuncionario(String matricula) throws AdicionarFuncionarioEquipeException {
+        Funcionario alvo = null;
+        for (Funcionario f : equipe) {
+            if (f.getMatricula().equals(matricula)) {
+                alvo = f;
+                break;
+            }
+        }
+        if (alvo == null) {
+            throw new AdicionarFuncionarioEquipeException("Funcionário não encontrado na equipe.");
+        }
+        equipe.remove(alvo);
     }
 
-    public int getTentativasLogin() {
-        return tentativasLogin;
-    }
-
-    public void setTentativasLogin(int tentativasLogin) {
-        this.tentativasLogin = tentativasLogin;
-    }
-
-    public boolean isBloqueado() {
-        return bloqueado;
-    }
-
-    public void setBloqueado(boolean bloqueado) {
-        this.bloqueado = bloqueado;
-    }
-    
-
-    public ArrayList<Funcionario> getEquipe() {
-        return equipe;
-    }
-
-    public void setEquipe(ArrayList<Funcionario> equipe) {
-        this.equipe = equipe;
-    }
-
-   
     @Override
-    public void exibirDados() {
-        System.out.println("Departamento: " + getMatricula());
-        System.out.println("Nome: " + getNome());
+    public boolean autenticar(String login, String senha) {
+        if (bloqueado) return false;
+        boolean ok = super.autenticar(login, senha);
+        if (!ok) {
+            tentativasLogin++;
+            if (tentativasLogin >= MAX_TENTATIVAS) {
+                bloqueado = true;
+            }
+        } else {
+            tentativasLogin = 0;
+        }
+        return ok;
     }
-    
-    
+
+    @Override
+    public String exibirDados() {
+        return "Gestor: " + getNome() + " | Depto: " + departamento
+                + " | Equipe: " + equipe.size() + " funcionário(s)";
+    }
+
+    public String getDepartamento() { return departamento; }
+    public void setDepartamento(String departamento) { this.departamento = departamento; }
+
+    public ArrayList<Funcionario> getEquipe() { return equipe; }
+
+    public boolean isBloqueado() { return bloqueado; }
+    public void setBloqueado(boolean bloqueado) { this.bloqueado = bloqueado; }
+
+    public int getTentativasLogin() { return tentativasLogin; }
 }

@@ -1,13 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistemadeponto.exceptions;
 
-/**
- *
- * @author CG3038947
- */
-public class HorarioInvalidoException {
-    
+public class HorarioInvalidoException extends Exception {
+    public HorarioInvalidoException(String mensagem) {
+        super(mensagem);
+    }
 }

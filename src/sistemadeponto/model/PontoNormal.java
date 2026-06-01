@@ -1,13 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistemadeponto.model;
 
-/**
- *
- * @author CG3038947
- */
-public class PontoNormal {
-    
+import java.time.LocalDate;
+
+public class PontoNormal extends RegistroPonto {
+
+    private static final long serialVersionUID = 6L;
+
+    public PontoNormal(String matriculaFuncionario, LocalDate data) {
+        super(matriculaFuncionario, data);
+    }
+
+    @Override
+    public double calcularHoras() {
+        return calcularHorasBrutas();
+    }
+
+    @Override
+    public String getTipo() {
+        return "Normal";
+    }
 }
